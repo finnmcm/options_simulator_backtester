@@ -1,0 +1,22 @@
+# Build artifacts
+/build/
+*.so
+*.o
+*.a
+_skbuild/
+dist/
+*.egg-info/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editor / OS
+.DS_Store
+compile_commands.json
+.cache/
+
+# Review tooling scratch
+.devils-advocate/

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.12"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "backtester"
+version = "0.1.0"
+description = "Hybrid C++/Python options pricing and backtesting research platform (Phase 1: pricing kernel)."
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "scipy>=1.10"]
+notebook = ["jupyter", "matplotlib", "nbmake>=1.4"]
+
+[tool.scikit-build]
+minimum-version = "0.10"
+cmake.version = ">=3.20"
+wheel.packages = ["python/backtester"]
+# Tests are a standalone CMake target; don't build them inside the wheel.
+cmake.args = ["-DBSM_BUILD_TESTS=OFF"]
+
+[tool.pytest.ini_options]
+testpaths = ["python/backtester/tests"]
