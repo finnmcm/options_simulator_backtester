@@ -10,9 +10,13 @@ runner land in later increments.
 
 from __future__ import annotations
 
+from .engine import LedgerRow, SinglePathResult, run_single_path
 from .paths import generate_gbm_paths, realized_volatility
 
 __all__ = [
     "generate_gbm_paths",
     "realized_volatility",
+    "run_single_path",
+    "SinglePathResult",
+    "LedgerRow",
 ]
