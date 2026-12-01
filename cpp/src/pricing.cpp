@@ -83,15 +83,16 @@ PricingResult price_all(double S, double K, double t, double sigma, double r,
     if (sigma == 0.0) return zero_vol(S, K, t, r, q, type);
 
     const double sqrtT = std::sqrt(t);
+    const double sigma_sqrtT = sigma * sqrtT;  // std dev of log-return over life
     const double df_r = std::exp(-r * t);
     const double df_q = std::exp(-q * t);
     const double d1 =
-        (std::log(S / K) + (r - q + 0.5 * sigma * sigma) * t) / (sigma * sqrtT);
-    const double d2 = d1 - sigma * sqrtT;
+        (std::log(S / K) + (r - q + 0.5 * sigma * sigma) * t) / sigma_sqrtT;
+    const double d2 = d1 - sigma_sqrtT;
     const double nd1 = norm_pdf(d1);
 
     PricingResult res{};
-    res.gamma = df_q * nd1 / (S * sigma * sqrtT);
+    res.gamma = df_q * nd1 / (S * sigma_sqrtT);
     res.vega = S * df_q * nd1 * sqrtT;
     const double decay = S * df_q * nd1 * sigma / (2.0 * sqrtT);  // > 0
 
