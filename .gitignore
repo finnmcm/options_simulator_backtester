@@ -22,3 +22,6 @@ compile_commands.json
 
 # Review tooling scratch
 .devils-advocate/
+
+# Local research notes (kept out of version control by choice)
+experiments/research_log.md
