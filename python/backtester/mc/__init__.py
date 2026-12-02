@@ -17,6 +17,15 @@ from .engine import (
     run_paths,
     run_single_path,
 )
+from .experiment import (
+    Comparison,
+    Config,
+    Results,
+    format_comparison,
+    format_summary,
+    run_comparison,
+    run_experiment,
+)
 from .paths import generate_gbm_paths, realized_volatility
 
 __all__ = [
@@ -27,4 +36,11 @@ __all__ = [
     "SinglePathResult",
     "PathsResult",
     "LedgerRow",
+    "Config",
+    "Results",
+    "Comparison",
+    "run_experiment",
+    "run_comparison",
+    "format_summary",
+    "format_comparison",
 ]

@@ -167,6 +167,9 @@ class PathsResult:
     turnover: np.ndarray       # dollar turnover per path
     total_cost: np.ndarray
     realized_vol: np.ndarray   # annualized realized vol per path (diagnostic)
+    gamma_coeff: np.ndarray    # 0.5*M*sum_n Gamma_n*S_n^2*dt (at market IV); multiply
+                               # by (sigma_proc^2 - sigma_impl^2) for the local
+                               # expected-P&L cross-check (see experiment.py)
 
 
 def run_paths(
@@ -209,6 +212,10 @@ def run_paths(
     option_px = greeks["price"]                     # (N, D)
     h = -greeks["delta"] * M                        # (N, D) hedge holdings
 
+    # Dollar-gamma time integral along each path (at market IV), for the
+    # analytical expected-P&L cross-check: 0.5*M*sum_n Gamma_n*S_n^2*dt.
+    gamma_coeff = 0.5 * M * dt * (greeks["gamma"] * hedge_S**2).sum(axis=1)
+
     # Option P&L: settled intrinsic minus premium paid.
     SD = paths[:, D]
     if option_type == OptionType.Call:
@@ -238,4 +245,5 @@ def run_paths(
         turnover=turnover,
         total_cost=total_cost,
         realized_vol=realized_volatility(paths, dt),
+        gamma_coeff=gamma_coeff,
     )
