@@ -6,6 +6,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)  # for clangd / LSP
 
+# Default to an optimized build for single-config generators when none is set,
+# so benchmarks aren't accidentally measured in Debug (~10x slower, meaningless).
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
 # --- Core math kernel (pure C++, no Python) ------------------------------
 add_library(bsm
   cpp/src/pricing.cpp
@@ -30,4 +36,10 @@ option(BSM_BUILD_TESTS "Build the C++ GoogleTest suite" ON)
 if(BSM_BUILD_TESTS AND NOT DEFINED SKBUILD)
   enable_testing()
   add_subdirectory(cpp/tests)
+endif()
+
+# --- C++ benchmarks (opt-in; fetches Google Benchmark) --------------------
+option(BSM_BUILD_BENCHMARKS "Build the C++ Google Benchmark suite" OFF)
+if(BSM_BUILD_BENCHMARKS AND NOT DEFINED SKBUILD)
+  add_subdirectory(cpp/benchmarks)
 endif()
