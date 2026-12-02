@@ -21,4 +21,4 @@ wheel.packages = ["python/backtester"]
 cmake.args = ["-DBSM_BUILD_TESTS=OFF"]
 
 [tool.pytest.ini_options]
-testpaths = ["python/backtester/tests", "python/backtester/mc/tests"]
+testpaths = ["python/backtester/tests", "python/backtester/mc/tests", "python/backtester/bench/tests"]

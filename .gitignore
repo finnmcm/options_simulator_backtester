@@ -25,3 +25,6 @@ compile_commands.json
 
 # Local research notes (kept out of version control by choice)
 experiments/research_log.md
+
+# Benchmark raw runs (keep benchmarks/baseline.json committed)
+benchmarks/results/

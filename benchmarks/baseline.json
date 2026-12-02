@@ -1,0 +1,110 @@
+{
+  "environment": {
+    "timestamp": "2026-12-02T20:27:31",
+    "git_sha": "77ad583",
+    "python": "3.10.18",
+    "numpy": "2.2.6",
+    "platform": "macOS-14.5-x86_64-i386-64bit",
+    "processor": "i386",
+    "cpu_count": 10,
+    "build_note": "extension build type assumed Release (scikit-build default)"
+  },
+  "components": {
+    "workload": {
+      "n_paths": 10000,
+      "days": 30,
+      "cells": 300000
+    },
+    "path_gen": {
+      "repeats": 7,
+      "number": 16,
+      "median_s": 0.005374434927944094,
+      "min_s": 0.005256484379060566,
+      "max_s": 0.005936455709161237,
+      "stdev_s": 0.00023897564959354337
+    },
+    "pricing_cpp": {
+      "repeats": 7,
+      "number": 2,
+      "median_s": 0.02842127112671733,
+      "min_s": 0.02767827082425356,
+      "max_s": 0.03083562501706183,
+      "stdev_s": 0.001091535649106122
+    },
+    "run_paths": {
+      "repeats": 7,
+      "number": 2,
+      "median_s": 0.033828833140432835,
+      "min_s": 0.03280158364214003,
+      "max_s": 0.03499210416339338,
+      "stdev_s": 0.0007089787355297973
+    },
+    "accounting_derived_s": 0.005407562013715506,
+    "experiment_total": {
+      "repeats": 7,
+      "number": 2,
+      "median_s": 0.03837037505581975,
+      "min_s": 0.038111042231321335,
+      "max_s": 0.03899595863185823,
+      "stdev_s": 0.0003023520308694942
+    },
+    "pricings_per_s": 10555474.407264844,
+    "paths_per_s": 260617.72879343462,
+    "grid_footprint_mb": 16.88
+  },
+  "kernel_vs_numpy": {
+    "cells": 300000,
+    "cpp": {
+      "repeats": 7,
+      "number": 2,
+      "median_s": 0.028181896079331636,
+      "min_s": 0.027727624867111444,
+      "max_s": 0.029922791523858905,
+      "stdev_s": 0.0007045919477308221
+    },
+    "numpy": {
+      "repeats": 7,
+      "number": 2,
+      "median_s": 0.02417643740773201,
+      "min_s": 0.024019666481763124,
+      "max_s": 0.025234832894057035,
+      "stdev_s": 0.0003873588266805578
+    },
+    "speedup_numpy_over_cpp": 0.8578712141892683
+  },
+  "binding_overhead": {
+    "scalar_call_s": 4.6579678425473503e-07,
+    "batch1_call_s": 2.3479329684050754e-05,
+    "per_element_at_bigN_s": 7.754781283438205e-08,
+    "big_n": 200000
+  },
+  "scaling": {
+    "days": 30,
+    "rows": [
+      {
+        "n_paths": 1000,
+        "median_s": 0.0038584244903177023,
+        "paths_per_s": 259173.1424340146,
+        "pricings_per_s": 7775194.273020438
+      },
+      {
+        "n_paths": 10000,
+        "median_s": 0.040635354118421674,
+        "paths_per_s": 246091.1247594269,
+        "pricings_per_s": 7382733.742782807
+      },
+      {
+        "n_paths": 100000,
+        "median_s": 0.3860868327319622,
+        "paths_per_s": 259009.09205423284,
+        "pricings_per_s": 7770272.761626986
+      },
+      {
+        "n_paths": 1000000,
+        "median_s": 5.992632749956101,
+        "paths_per_s": 166871.56408964415,
+        "pricings_per_s": 5006146.922689324
+      }
+    ]
+  }
+}
