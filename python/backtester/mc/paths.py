@@ -56,15 +56,16 @@ def generate_gbm_paths(s0, mu, sigma, dt, n_steps, n_paths, seed):
         raise ValueError(f"n_paths must be >= 1, got {n_paths}")
 
     rng = np.random.default_rng(seed)
-    z = rng.standard_normal((n_paths, n_steps))
+    z = rng.standard_normal((n_paths, n_steps)) # z is a matrix of standard normal draws, shape (n_paths, n_steps)
 
-    drift = (mu - 0.5 * sigma**2) * dt         # scalar log-drift per step
-    diffusion = sigma * np.sqrt(dt)            # scalar log-vol per step
+    drift = (mu - 0.5 * sigma**2) * dt         # scalar log-drift per step - deterministic part
+    diffusion = sigma * np.sqrt(dt)            # scalar log-vol per step - stochastic part
     log_increments = drift + diffusion * z     # (n_paths, n_steps)
 
     # Cumulative log-return along each path, then exponentiate off s0. Prepending
     # a zero column makes day 0 exactly s0 (not an approximation of it).
-    cum_log = np.cumsum(log_increments, axis=1)
+    cum_log = np.cumsum(log_increments, axis=1) # Cumulative sum of log increments along each path, shape (n_paths, n_steps) - 
+    # describes the price on each day for all paths
     paths = np.empty((n_paths, n_steps + 1), dtype=np.float64)
     paths[:, 0] = s0
     paths[:, 1:] = s0 * np.exp(cum_log)
