@@ -424,9 +424,8 @@ reconciliation where arithmetic — same discipline as Phase 2.)
 1. **Loop reconciles with the vectorized engine.** On a fixed-interval config both
    `run_paths` and the new `loop.py` can run, their per-path P&L agrees to ~`1e-9`
    (floating-point noise only). This is the trust anchor for every branching run.
-2. **C++ loop reconciles with the Python loop.** The ported event loop reproduces
-   the Python loop path-for-path to ~`1e-9` on the same seed, for all three
-   policies.
+   **[DONE — `FixedInterval(1)` reproduces `run_paths`; see `test_loop.py`.]**
+2. ~~**C++ loop reconciles with the Python loop.**~~ **[DESCOPED — see below.]**
 3. **Costs degrade monotonically.** With costs on, mean net P&L falls as hedging
    intensifies within each policy — confirming the mean has no interior optimum
    and the tradeoff lives in the variance (the framing this phase rests on).
@@ -436,9 +435,25 @@ reconciliation where arithmetic — same discipline as Phase 2.)
 5. **Out-of-sample ranking holds.** The dominance ordering chosen on the tuning
    seed is reproduced on a fresh seed; any reordering is reported as a
    null/negative result, not hidden.
-6. **C++ port is faster than the Python loop**, with the speedup measured on the
-   branching workload and reported against the committed baseline's hardware/build
-   provenance. (Magnitude is an outcome to measure, not a target to assert.)
+6. ~~**C++ port is faster than the Python loop.**~~ **[DESCOPED — see below.]**
+
+### Scope change (2026-12-04): C++ port dropped
+
+Criteria 2 and 6 — the **C++ port of the event loop and its benchmark** — are
+**descoped** at Finn's decision. Rationale: the port's value here was a language/
+systems exercise, and Finn already has strong C++/systems background, so it adds
+little educational benefit relative to the research. This removes **only the
+engineering/benchmark milestone**; the research is unaffected because PHASE_3.md
+always specified the research runs on the Python loop alone (the C++ port was a
+layer on top, not a prerequisite). The Python `loop.py` is now the production
+engine for Phase 3. Consequence: no "C++ vs Python loop" speedup will be reported;
+the honest-benchmark discussion in the "core architecture decision" section stands
+as rationale that *was* considered but is not being executed. If a performance
+milestone is wanted later it can be revived as its own task.
+
+**Remaining exit criteria for Phase 3: 1 (done), 3, 4, 5** — all delivered by the
+frontier experiment in `04_hedging_frontier.ipynb`, interpreted by Finn and
+recorded in `research_log.md`.
 
 Do not implement Phase 4 until this is reviewed.
 
