@@ -26,7 +26,15 @@ from .experiment import (
     run_comparison,
     run_experiment,
 )
+from .loop import (
+    LoopLedgerRow,
+    LoopResult,
+    SinglePathLoopResult,
+    run_path_loop,
+    run_paths_loop,
+)
 from .paths import generate_gbm_paths, realized_volatility
+from .policies import Adaptive, FixedInterval, StepContext, Threshold
 
 __all__ = [
     "generate_gbm_paths",
@@ -43,4 +51,14 @@ __all__ = [
     "run_comparison",
     "format_summary",
     "format_comparison",
+    # Phase 3: policies + event loop
+    "StepContext",
+    "FixedInterval",
+    "Threshold",
+    "Adaptive",
+    "run_path_loop",
+    "run_paths_loop",
+    "SinglePathLoopResult",
+    "LoopResult",
+    "LoopLedgerRow",
 ]
