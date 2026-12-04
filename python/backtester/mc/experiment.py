@@ -50,7 +50,22 @@ class Config:
     cost_per_share: float = 0.0
     n_paths: int = 10_000
     seed: int = 12345
-    dt: float = 1.0 / 252.0
+    steps_per_day: int = 1        # observation steps per trading day. 1 = the
+                                  # Phase 2 daily grid; Phase 3 uses 8 (intraday)
+                                  # to separate observation from hedge frequency.
+
+    @property
+    def dt(self) -> float:
+        """Year-fraction per observation step, derived from ``steps_per_day`` so
+        the grid resolution and the clock stay consistent. Refining the grid
+        (larger ``steps_per_day``) shrinks ``dt`` and lengthens ``n_steps`` while
+        total time-to-expiry (``days/252``) is held fixed."""
+        return 1.0 / (252.0 * self.steps_per_day)
+
+    @property
+    def n_steps(self) -> int:
+        """Total GBM steps to expiry = ``days * steps_per_day``."""
+        return self.days * self.steps_per_day
 
     @property
     def label(self) -> str:
@@ -62,7 +77,7 @@ class Results:
     """Outcome of one Config. Holds the full price grid and per-path arrays;
     summary statistics are computed on demand so they can't drift from the
     data. ``pnl``/``turnover``/``realized_vol``/``gamma_coeff`` are (N,) arrays;
-    ``paths`` is (N, days+1)."""
+    ``paths`` is (N, n_steps+1)."""
 
     config: Config
     paths: np.ndarray
@@ -136,7 +151,7 @@ def run_experiment(config: Config) -> Results:
     """Generate paths for one Config and run the hedging strategy over them."""
     paths = generate_gbm_paths(
         config.s0, config.drift, config.process_vol, config.dt,
-        config.days, config.n_paths, seed=config.seed,
+        config.n_steps, config.n_paths, seed=config.seed,
     )
     res = run_paths(
         paths, config.K, config.market_iv, config.dt,
@@ -175,10 +190,10 @@ def run_comparison(configs: list[Config]) -> Comparison:
     makes the per-path pairing (common random numbers) valid. Raises otherwise."""
     if len({c.seed for c in configs}) != 1 or \
        len({c.n_paths for c in configs}) != 1 or \
-       len({c.days for c in configs}) != 1:
+       len({c.n_steps for c in configs}) != 1:
         raise ValueError(
-            "paired comparison requires shared seed, n_paths, and days "
-            "(common random numbers)"
+            "paired comparison requires shared seed, n_paths, and grid shape "
+            "(days * steps_per_day) — common random numbers"
         )
     return Comparison(cases=[run_experiment(c) for c in configs])
 

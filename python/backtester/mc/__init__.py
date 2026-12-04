@@ -35,6 +35,15 @@ from .loop import (
 )
 from .paths import generate_gbm_paths, realized_volatility
 from .policies import Adaptive, FixedInterval, StepContext, Threshold
+from .sweep import (
+    Frontier,
+    FrontierPoint,
+    fixed_every_days,
+    format_frontier,
+    paths_for,
+    run_cost_sweep,
+    run_frontier,
+)
 
 __all__ = [
     "generate_gbm_paths",
@@ -61,4 +70,12 @@ __all__ = [
     "SinglePathLoopResult",
     "LoopResult",
     "LoopLedgerRow",
+    # Phase 3: frontier sweep harness
+    "Frontier",
+    "FrontierPoint",
+    "run_frontier",
+    "run_cost_sweep",
+    "fixed_every_days",
+    "paths_for",
+    "format_frontier",
 ]
